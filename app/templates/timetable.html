@@ -1,0 +1,4 @@
+{% extends "layout.html" %}{% block main %}<div class="row between"><h1>Week of {{ days[0][0].strftime('%d %b %Y') }}</h1>
+<div class="row"><a class="button plain" href="?week={{ before }}">Previous week</a><a class="button plain" href="?week={{ after }}">Next week</a></div></div>
+<div class="week">{% for day, lessons in days %}<section><h2>{{ day.strftime('%a %d %b') }}</h2>
+{% for l in lessons %}<div class="lesson"><b>{{ l.course_code }} {{ l.section_no }}</b><br>{{ l.title }}<br>Periods {{ l.first_period }}–{{ l.last_period }}, {{ l.room }}<br><span class="muted">{{ l.lecturer }}</span></div>{% else %}<span class="muted small">No classes</span>{% endfor %}</section>{% endfor %}</div>{% endblock %}

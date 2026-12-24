@@ -1,0 +1,5 @@
+{% extends "layout.html" %}{% block main %}<h1>Results</h1>
+<div class="grid"><div class="card"><div class="stat">{{ summary.gpa if summary.gpa is not none else '–' }}</div>GPA on a 4-point scale</div><div class="card"><div class="stat">{{ summary.credits_earned }}</div>Credits earned</div></div>
+<div class="card table-scroll"><table><thead><tr><th>Semester</th><th>Course</th><th>Credits</th><th>Scores</th><th>Total</th><th>Grade</th></tr></thead><tbody>
+{% for r in results %}<tr><td>{{ r.semester_code }}</td><td>{{ r.course_code }} {{ r.title }}</td><td>{{ r.credits }}</td><td class="small">{{ r.parts or '' }}</td><td>{{ r.total if r.total is not none else '' }}</td>
+<td>{% if r.letter %}<span class="tag {{ 'good' if r.passed else 'bad' }}">{{ r.letter }}</span>{% else %}<span class="muted">In progress</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

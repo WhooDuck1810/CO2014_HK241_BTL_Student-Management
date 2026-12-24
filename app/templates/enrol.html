@@ -1,0 +1,5 @@
+{% extends "layout.html" %}{% block main %}<h1>Enrolment</h1>{% if not sections %}<p class="card">Enrolment is closed at the moment.</p>{% else %}
+<p class="muted">Open until {{ sections[0].enrol_to }}. At most 21 credits per semester.</p>
+<div class="card table-scroll"><table><thead><tr><th>Section</th><th>Meets</th><th>Lecturer</th><th>Credits</th><th>Requires</th><th>Seats left</th><th></th></tr></thead><tbody>
+{% for s in sections %}<tr><td><b>{{ s.course_code }} {{ s.section_no }}</b><br>{{ s.title }}</td><td>{{ s.meets }}</td><td>{{ s.lecturer }}</td><td>{{ s.credits }}</td><td>{{ s.requires or '' }}</td><td>{{ s.capacity - s.enrolled_count }}</td>
+<td><form method="post" action="{{ url_for('enrol_change', section=s.section_id) }}"><input type="hidden" name="_token" value="{{ session.token }}">{% if s.mine %}<input type="hidden" name="action" value="drop"><button class="danger compact">Drop</button>{% else %}<button class="compact">Enrol</button>{% endif %}</form></td></tr>{% endfor %}</tbody></table></div>{% endif %}{% endblock %}

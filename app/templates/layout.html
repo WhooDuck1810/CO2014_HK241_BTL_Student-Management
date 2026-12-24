@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }} · Campus Records</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="/">Campus Records</a>
+{% set menu = {'staff': [('admin_home', 'Overview'), ('admin_students', 'Students'), ('admin_courses', 'Courses'), ('admin_sections', 'Sections')], 'lecturer': [('teaching', 'My sections'), ('timetable', 'Timetable')], 'student': [('timetable', 'Timetable'), ('enrol', 'Enrolment'), ('results', 'Results')]} %}
+{% if session.person %}{% for view, label in menu[session.kind] %}<a href="{{ url_for(view) }}">{{ label }}</a>{% endfor %}
+<span class="muted small">{{ session.name }}</span>
+<form class="inline" method="post" action="/logout"><input type="hidden" name="_token" value="{{ session.token }}"><button class="plain compact">Sign out</button></form>{% endif %}
+</div></header>
+<main class="wrap">{% for kind, message in get_flashed_messages(with_categories=true) %}<p class="notice {{ kind }}" role="status">{{ message }}</p>{% endfor %}
+{% block main %}{% endblock %}</main></body></html>

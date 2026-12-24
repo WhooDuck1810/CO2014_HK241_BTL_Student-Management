@@ -1,0 +1,3 @@
+{% extends "layout.html" %}{% block main %}<h1>Attendance, {{ info.course_code }} {{ info.section_no }}</h1><p class="muted">{{ lesson.held_on.strftime('%A %d %B %Y') }}, periods {{ lesson.first_period }}–{{ lesson.last_period }}, {{ lesson.room }}</p>
+<form method="post" class="card table-scroll"><input type="hidden" name="_token" value="{{ session.token }}"><table><tbody>{% for s in students %}<tr><td>{{ s.student_code }}</td><td>{{ s.full_name }}</td><td><select name="s-{{ s.student_id }}" aria-label="{{ s.full_name }}">
+{% for v in ['present', 'late', 'absent', 'excused'] %}<option {{ 'selected' if s.state == v }}>{{ v }}</option>{% endfor %}</select></td></tr>{% endfor %}</tbody></table><button>Save attendance</button></form>{% endblock %}
